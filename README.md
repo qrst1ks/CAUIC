@@ -21,27 +21,31 @@ A curated collection of public UI components — gathered, categorized, and cred
 ## Repository Structure
 
 ```text
-components/
-  <category>/
-    <component-name>/
-      README.md      # Source, author, license, and usage notes
-      preview.*      # Screenshot or preview image, when available
-      src/           # Component source, when its license permits redistribution
+collections/
+  <source>/          # One folder per collected source (for example affectui/)
+    README.md        # Provenance, author, license, and a full item index
+    LICENSE          # The source's original license, verbatim
+    components/      # Component source, when its license permits redistribution
+    blocks/          # Complete sections, when the source provides them
+    illustrations/   # Illustrations, when the source provides them
+    motion/          # Motion effects, when the source provides them
 ```
+
+Each collection mirrors its upstream layout so future updates are a simple diff against the source.
 
 ## Adding a Component
 
 1. Only collect components that are publicly available.
-2. Record the original source URL, author, and license in the component's `README.md`.
+2. Record the original source URL, author, and license in the collection's `README.md`, and keep the original `LICENSE` file in the collection folder.
 3. Never remove copyright or license notices from collected code.
 4. Include source code only when the original license permits redistribution. Otherwise, add an index entry linking to the original source instead of copying the code.
 5. Prefer self-contained components with minimal dependencies, and note any required framework or library (for example React, Vue, Tailwind CSS, or plain CSS).
 
 ## Index
 
-| Component | Category | Source | License |
-| --- | --- | --- | --- |
-| _Nothing collected yet_ | — | — | — |
+| Collection | Items | Source | License |
+| --- | ---: | --- | --- |
+| [affectUI](collections/affectui/) | 75 | [affectui.com](https://www.affectui.com/) | MIT |
 
 ## License
 
