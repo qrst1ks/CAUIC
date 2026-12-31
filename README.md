@@ -47,6 +47,7 @@ Each collection mirrors its upstream layout so future updates are a simple diff 
 | --- | ---: | --- | --- |
 | [affectUI](collections/affectui/) | 75 | [affectui.com](https://www.affectui.com/) | MIT |
 | [Fenix UI](collections/fenix-ui/) | 408 | [BenMousaAmine/Fenix-ui](https://github.com/BenMousaAmine/Fenix-ui) | MIT |
+| [Pin UI](collections/pin-ui/) | 52 | [pinui.xyz](https://www.pinui.xyz/) | MIT |
 
 ## License
 
