@@ -40,6 +40,7 @@ Each collection mirrors its upstream layout so future updates are a simple diff 
 3. Never remove copyright or license notices from collected code.
 4. Include source code only when the original license permits redistribution. Otherwise, add an index entry linking to the original source instead of copying the code.
 5. Prefer self-contained components with minimal dependencies, and note any required framework or library (for example React, Vue, Tailwind CSS, or plain CSS).
+6. Download every asset a collected component references — fonts above all, plus any other files its code or styles point at — into the collection, at the path the code expects, with the asset's own license and source noted. A component that renders with a fallback because its font was left behind is not fully collected. (Demo media that no collected code references stays out.)
 
 ## Index
 
