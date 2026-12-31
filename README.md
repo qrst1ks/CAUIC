@@ -52,6 +52,7 @@ Each collection mirrors its upstream layout so future updates are a simple diff 
 | [Uiverse Galaxy](collections/galaxy/) | 3802 | [uiverse-io/galaxy](https://github.com/uiverse-io/galaxy) | MIT |
 | [Watermelon UI](collections/watermelon/) | 849 | [WatermelonCorp/watermelon-platform](https://github.com/WatermelonCorp/watermelon-platform) | MIT |
 | [CottonCandy](collections/cottoncandy/) | 156 | [stochastichimp/cottoncandy](https://github.com/stochastichimp/cottoncandy) | MIT |
+| [jal-co/ui](collections/jal-co-ui/) | 36 | [jal-co/ui](https://github.com/jal-co/ui) | MIT |
 
 ## License
 
