@@ -51,6 +51,7 @@ Each collection mirrors its upstream layout so future updates are a simple diff 
 | [Pin UI](collections/pin-ui/) | 52 | [pinui.xyz](https://www.pinui.xyz/) | MIT |
 | [Uiverse Galaxy](collections/galaxy/) | 3802 | [uiverse-io/galaxy](https://github.com/uiverse-io/galaxy) | MIT |
 | [Watermelon UI](collections/watermelon/) | 849 | [WatermelonCorp/watermelon-platform](https://github.com/WatermelonCorp/watermelon-platform) | MIT |
+| [CottonCandy](collections/cottoncandy/) | 156 | [stochastichimp/cottoncandy](https://github.com/stochastichimp/cottoncandy) | MIT |
 
 ## License
 

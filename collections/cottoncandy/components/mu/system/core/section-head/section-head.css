@@ -1,0 +1,186 @@
+/* @mu-release 1.0.0 */
+/* ══ Section head ══════════════════════════════════════════
+   One line: the fold key, a 12 glyph, the name at 12/16, the
+   count beside it, and the end slot at the head's end. 8 above, 4 below, 6 between its parts. */
+
+@layer theme, base, components, utilities;
+
+@layer base {
+  :where(.mu-section-head:not(:is(a, button, label, [role="button"]) *)) {
+    cursor: default;
+  }
+}
+
+@layer components {
+  :where(.mu-section-head) {
+    display: flex;
+    align-items: center;
+    gap: var(--mu-space-1-5);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: var(--mu-size-xs);
+    padding: var(--mu-space-2) var(--mu-space-2) var(--mu-space-1);
+    color: var(--mu-ink-3);
+  }
+  /* to a finger a head that folds stands 10 above and below its 24 key, open or folded, so the key's target reaches
+     44 inside the head and never over the rows; the key keeps its size */
+  @media (pointer: coarse) {
+    :where(.mu-section-head:has(> .mu-section-head-h > [aria-expanded])) {
+      --mu-hit-gap-y: calc(var(--mu-hit-min) - var(--mu-size-xs));
+      padding-block: calc((var(--mu-hit-min) - var(--mu-size-xs)) / 2);
+    }
+  }
+  :where(.mu-section-head-h) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--mu-space-1-5);
+    min-inline-size: 0;
+    margin: 0;
+    font-size: var(--mu-text-xs);
+    line-height: var(--mu-leading-xs);
+    font-weight: var(--mu-weight-medium);
+  }
+  /* the fold key's box sits 4 into the head's inset, so its chevron lines up with the rows' faces */
+  :where(.mu-section-head-h > .mu-key:first-child) {
+    flex: none;
+    margin-inline-start: calc(var(--mu-space-1) * -1);
+  }
+  /* closed, the chevron points the reading way */
+  :where(.mu-section-head-fold):is(
+    :dir(rtl),
+    [dir="rtl"],
+    [dir="rtl"] :not(:where([dir="ltr"], [dir="rtl"] [dir="ltr"] *))
+  ) {
+    scale: -1 1;
+  }
+  :where(.mu-section-head-icon, .mu-section-head-end) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+  }
+  /* on one line, but for a page's own sentence */
+  :where(.mu-section-head:not([data-heads="news"]) .mu-section-head-name, .mu-section-head-note) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* the count right after the name, as the board draws it; the end slot keeps the head's end */
+  :where(.mu-section-head-count) {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+  /* the head of a card or of a page: in ink, on that thing's own edge, its parts on one line of type */
+  :where(.mu-section-head[data-heads], .mu-section-head[data-heads] > .mu-section-head-h) {
+    align-items: baseline;
+    gap: var(--mu-space-2);
+  }
+  :where(.mu-section-head[data-heads]) {
+    min-block-size: 0;
+    padding: 0;
+    color: var(--mu-ink);
+  }
+  :where(.mu-section-head[data-heads] > .mu-section-head-h) {
+    flex: 0 1 auto;
+    font-size: var(--mu-text-lg);
+    line-height: var(--mu-leading-lg);
+    font-weight: var(--mu-weight-semibold);
+    letter-spacing: var(--mu-tracking);
+  }
+  /* one part of a card or a drawer: 14 at 600, a quiet 12 at its end */
+  :where(.mu-section-head[data-heads="part"] > .mu-section-head-h) {
+    font-size: var(--mu-text-md);
+    line-height: var(--mu-leading-md);
+  }
+  /* a sign has no letters to stand on: at the middle of the name's line; and so a page's keys, at its title's */
+  :where(
+    .mu-section-head[data-heads] .mu-section-head-icon,
+    .mu-section-head[data-heads="page"] > .mu-section-head-end
+  ) {
+    align-self: center;
+  }
+  :where(.mu-section-head[data-heads] .mu-section-head-count, .mu-section-head-note, .mu-section-head-line) {
+    color: var(--mu-ink-2);
+    font-size: var(--mu-text-md);
+    line-height: var(--mu-leading-md);
+    font-weight: var(--mu-weight-regular);
+  }
+  :where(.mu-section-head-note) {
+    flex: 1 1 0; /* what the name and the end leave */
+  }
+  :where(.mu-section-head[data-heads] > .mu-section-head-end) {
+    gap: var(--mu-space-2);
+    margin-inline-start: auto;
+    color: var(--mu-ink-2);
+    font-size: var(--mu-text-sm);
+    line-height: var(--mu-leading-sm);
+  }
+  :where(.mu-section-head[data-heads="part"] > :not(.mu-section-head-h)) {
+    color: var(--mu-ink-3);
+    font-size: var(--mu-text-xs);
+    line-height: var(--mu-leading-xs);
+    text-align: end;
+  }
+  :where(.mu-section-head[data-heads="page"]) {
+    gap: var(--mu-space-4);
+    min-block-size: var(--mu-leading-figure);
+  }
+  :where(.mu-section-head[data-heads="page"] > .mu-section-head-h) {
+    font-size: 1.875rem; /* 30: a page's title on the frame, a step over a screen's 24 */
+    line-height: var(--mu-leading-figure);
+    letter-spacing: var(--mu-tracking-title);
+  }
+  :where(.mu-section-head[data-heads="page"] > .mu-section-head-note) {
+    font-size: var(--mu-text-lg);
+    line-height: var(--mu-leading-lg);
+  }
+  /* what a page has to say: a sentence of its own size with a line under it, its keys at the first line's height */
+  :where(.mu-section-head[data-heads="news"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--mu-space-1) var(--mu-space-6);
+    align-items: start;
+    align-content: start;
+  }
+  :where(.mu-section-head[data-heads="news"] > .mu-section-head-h) {
+    font-size: var(--mu-text-xl);
+    line-height: var(--mu-leading-xl);
+    letter-spacing: var(--mu-tracking-title);
+  }
+  :where(.mu-section-head[data-ask] > .mu-section-head-h)::before {
+    /* at the middle of the first line, however many there are */
+    align-self: start;
+    content: "";
+    translate: 0 calc(0.5lh - 50%);
+    border: var(--mu-space-1) solid var(--mu-amber);
+    border-radius: var(--mu-space-1);
+  }
+  /* under it, whether or not a key stands at the end */
+  :where(.mu-section-head[data-heads="news"] > .mu-section-head-line) {
+    grid-column: 1;
+  }
+  :where(.mu-section-head[data-heads="news"] > .mu-section-head-end) {
+    grid-area: 1 / 2 / span 2;
+    flex-wrap: wrap;
+  }
+  @container (width < 600px) {
+    :where(.mu-section-head[data-heads="news"]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    :where(.mu-section-head[data-heads="news"] > .mu-section-head-end) {
+      grid-area: auto;
+      margin: var(--mu-space-2) 0 0;
+    }
+    :where(.mu-section-head[data-heads="page"]) {
+      gap: var(--mu-space-2-5);
+    }
+    :where(.mu-section-head[data-heads="page"] > .mu-section-head-h) {
+      font-size: var(--mu-text-xl);
+      line-height: var(--mu-leading-xl);
+    }
+    :where(.mu-section-head[data-heads="page"] > .mu-section-head-note) {
+      font-size: var(--mu-text-md);
+      line-height: var(--mu-leading-md);
+    }
+  }
+}

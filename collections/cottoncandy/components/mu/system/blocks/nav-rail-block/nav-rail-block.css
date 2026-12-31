@@ -1,0 +1,175 @@
+/* @mu-release 1.0.0 */
+/* ══ Nav rail: this block's own layout ═════════════════════
+   The core's parts style themselves; this sheet only places the rail's
+   keys, in the core's --mu-* tokens: a column the rail's width
+   (--mu-shell-rail, 56), its keys 40 and 6 apart (the rail's step, 46),
+   4 above the first place and 12 under the mark, the mark under a 20
+   hairline. A place's dot is cut from the frame the rail stands on. */
+
+@layer theme, base, components, utilities;
+
+@layer components {
+  .mu-nav-rail-block[data-form="desk"] {
+    --mu-nav-item-under: var(--mu-frame);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: var(--mu-shell-rail);
+    block-size: 100%;
+    min-block-size: 0;
+    padding-block: var(--mu-space-1) var(--mu-space-3);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  /* open to its names: the glyphs stay where they are, and what is in it lies at its full width from the first frame,
+     so the names come out from under its edge and nothing wraps on the way */
+  .mu-nav-rail-block[data-open] {
+    --mu-shell-rail: var(--mu-nav-rail-open, calc(var(--mu-size-xl) * 6));
+  }
+  .mu-nav-rail-block[data-moves] {
+    transition: inline-size var(--mu-enter) var(--mu-ease-travel);
+  }
+  .mu-nav-rail-block[data-wide] {
+    align-items: flex-start;
+    overflow-x: clip;
+  }
+  .mu-nav-rail-block[data-wide] > :is(.mu-nav-rail-block-head, .mu-nav-rail-block-places) {
+    box-sizing: border-box;
+    inline-size: var(--mu-nav-rail-open, calc(var(--mu-size-xl) * 6));
+    padding-inline: var(--mu-space-2);
+  }
+  .mu-nav-rail-block-head {
+    display: flex;
+    /* a frame's own key stands under this one (--mu-nav-rail-under: 1), a place's step apart */
+    margin-block-end: calc(var(--mu-nav-rail-under, 0) * (var(--mu-size-xl) + var(--mu-space-1-5)));
+    padding-block-end: var(--mu-space-1-5);
+  }
+  .mu-nav-rail-block-places {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--mu-space-1-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mu-nav-rail-block-places[data-foot] {
+    margin-block-start: auto;
+    padding-block-start: var(--mu-space-1-5);
+  }
+  .mu-nav-rail-block-places > li {
+    display: flex;
+  }
+  .mu-nav-rail-block[data-wide] .mu-nav-rail-block-places {
+    align-items: stretch;
+  }
+  .mu-nav-rail-block[data-wide] .mu-nav-rail-block-places > li:not(.mu-nav-rail-block-mark) > :not(.mu-key) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .mu-nav-rail-block[data-wide] :is(.mu-nav-rail-block-meter-col, .mu-nav-rail-block-mark) {
+    align-items: stretch;
+  }
+  /* the workspace where its mark stands alone, its name in the names' column */
+  .mu-nav-rail-block[data-wide] {
+    --mu-ws-gap: var(--mu-space-3);
+  }
+  .mu-nav-rail-block[data-wide] .mu-nav-rail-block-hair {
+    inline-size: auto;
+    margin-inline: var(--mu-space-3);
+  }
+  /* what the host stands over the places and under them, in their column */
+  .mu-nav-rail-block-over,
+  .mu-nav-rail-block-under {
+    display: grid;
+    flex: none;
+    justify-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding-inline: var(--mu-space-2);
+  }
+  .mu-nav-rail-block[data-wide] > :is(.mu-nav-rail-block-over, .mu-nav-rail-block-under) {
+    justify-items: stretch;
+    inline-size: var(--mu-nav-rail-open, calc(var(--mu-size-xl) * 6));
+  }
+  /* what stands under them gives way when the window is short, and scrolls by its own means: the foot stays whole. With
+     no room for its first rows left, the whole side scrolls */
+  .mu-nav-rail-block-under {
+    flex: 0 1 auto;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .mu-nav-rail-block-under:not(:empty) {
+    min-block-size: calc(var(--mu-size-xl) * 3);
+  }
+  /* 208 open: every row 32 and 2 apart, open and folded, each glyph on the folded rail's own line (28 from the edge) */
+  .mu-nav-rail-block[data-slim] {
+    --mu-nav-rail-open: calc(var(--mu-space-2) * 26);
+    --mu-nav-rail-in: calc(var(--mu-space-2) + var(--mu-space-0-5)); /* 10 */
+    position: relative;
+    padding-block: var(--mu-app-frame-air, var(--mu-nav-rail-in)) var(--mu-nav-rail-in);
+    .mu-nav-rail-block-places {
+      gap: var(--mu-space-0-5);
+    }
+    .mu-key[data-size="40"] {
+      --mu-key-h: var(--mu-step-md);
+    }
+  }
+  .mu-nav-rail-block[data-slim][data-wide] {
+    > :is(.mu-nav-rail-block-over, .mu-nav-rail-block-under, .mu-nav-rail-block-places) {
+      padding-inline: var(--mu-nav-rail-in);
+    }
+    :is(.mu-nav-rail-block-places, .mu-nav-rail-block-under) [data-slot="nav-item"] .mu-key,
+    .mu-nav-rail-block-places > li > .mu-key {
+      --mu-key-pad: var(--mu-space-3);
+      --mu-key-gap: var(--mu-nav-rail-in);
+      color: var(--mu-ink);
+    }
+    /* the fold key stands at the end of the first row over the places */
+    .mu-nav-rail-block-head:has(+ .mu-nav-rail-block-over) {
+      position: absolute;
+      z-index: var(--mu-layer-sticky);
+      inset-inline-start: calc(var(--mu-nav-rail-open) - var(--mu-size-md) - var(--mu-nav-rail-in));
+      inline-size: auto;
+      margin: 0;
+      padding: 0;
+    }
+  }
+  /* a laptop's short window (the app frame's rail says its height): the keys keep their 40 and stand 2 apart, so the whole side is in sight */
+  @container mu-rail (height < 600px) {
+    .mu-nav-rail-block-head,
+    .mu-nav-rail-block-head ~ .mu-nav-rail-block-places {
+      gap: var(--mu-space-0-5);
+      padding-block-end: var(--mu-space-0-5);
+    }
+    .mu-nav-rail-block-head {
+      margin-block-end: calc(var(--mu-nav-rail-under, 0) * (var(--mu-size-xl) + var(--mu-space-0-5)));
+    }
+  }
+  /* the meters: each a 40 key round its ring, 6 apart; while the rail loads, a 20 bone in each one's place */
+  .mu-nav-rail-block-meters {
+    justify-content: center;
+  }
+  .mu-nav-rail-block-meter-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--mu-space-1-5);
+  }
+  .mu-nav-rail-block-bone {
+    display: grid;
+    place-items: center;
+    inline-size: var(--mu-size-xl);
+    block-size: var(--mu-size-xl);
+  }
+  .mu-nav-rail-block-places > .mu-nav-rail-block-mark {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--mu-nav-rail-mark-gap, var(--mu-space-1-5));
+  }
+  .mu-nav-rail-block-hair {
+    inline-size: var(--mu-space-5);
+    block-size: 1px;
+    background: var(--mu-nav-rail-hair, var(--mu-wash-edge));
+  }
+}

@@ -1,0 +1,375 @@
+/* @mu-release 1.0.0 */
+/* ══ Sheet ═══ the modal surface from the window's end (a desktop) or its foot (a phone), over the float's scrim.
+   Zero specificity (:where); every number is a token. */
+
+@layer theme, base, components, utilities;
+
+@layer base {
+  :where(.mu-sheet) {
+    cursor: default;
+  }
+}
+
+@layer components {
+  :where(.mu-sheet-port) {
+    position: fixed;
+    inset: 0;
+    z-index: var(--mu-layer-modal);
+  }
+  /* a side panel beside the page (modal={false}): the page round it stays in use, and it sits on the panel layer,
+     under a dialog, a menu or a toast it opens (a modal sheet stays on the modal layer) */
+  :where(.mu-sheet-port[data-free]) {
+    z-index: var(--mu-layer-panel);
+    pointer-events: none;
+  }
+  :where(.mu-sheet-port[data-free] > .mu-sheet) {
+    pointer-events: auto;
+  }
+  /* 420 wide, 8 from the window's top, end and bottom, the modal corner; it travels from its edge on the sheet's
+     timing and goes back speeding up, following a drag as it goes (a translate is physical: --mu-sheet-x, set by the
+     sheet, turns it over for the window's left edge) */
+  :where(.mu-sheet) {
+    --mu-sheet-from: calc((100% + var(--mu-space-2)) * var(--mu-sheet-x, 1)) 0;
+    --mu-sheet-at: var(--drawer-swipe-movement-x, 0) 0;
+    position: absolute;
+    inset-block: var(--mu-space-2);
+    inset-inline-end: var(--mu-space-2);
+    display: flex;
+    flex-flow: column;
+    width: min(var(--mu-width-sm) * 1.3125, 100% - 2 * var(--mu-space-2));
+    border-radius: var(--mu-r-modal);
+    background: var(--mu-float);
+    color: var(--mu-ink);
+    box-shadow:
+      inset 0 1px 0 var(--mu-float-lit),
+      0 0 0 1px var(--mu-float-rim),
+      var(--mu-shadow-modal);
+    font-size: var(--mu-text-md);
+    line-height: var(--mu-leading-md);
+    outline: 1px solid transparent;
+    translate: var(--mu-sheet-at);
+    transition: translate var(--mu-sheet-in) var(--mu-ease-travel);
+  }
+  /* a form's width and a page's: 1.75 and 2.125 of the ladder's sm (560, 680) */
+  :where(.mu-sheet[data-size="560"]) {
+    width: min(var(--mu-width-sm) * 1.75, 100% - 2 * var(--mu-space-2));
+  }
+  :where(.mu-sheet[data-size="680"]) {
+    width: min(var(--mu-width-sm) * 2.125, 100% - 2 * var(--mu-space-2));
+  }
+  :where(.mu-sheet[data-side="bottom"]:is([data-size="560"], [data-size="680"])) {
+    width: auto;
+  }
+  /* a light scrim: half the shade, so the page behind can still be read */
+  :where(.mu-scrim[data-scrim="light"]) {
+    background: color-mix(in oklab, var(--mu-backdrop) 50%, transparent);
+  }
+  /* the start edge (a phone's list of chats): 8 from the window's start instead, travelling from it (the sheet sets
+     --mu-sheet-x to -1 when its edge is the window's left, the start or, in a right-to-left page, the end) */
+  :where(.mu-sheet[data-side="start"]) {
+    inset-inline: var(--mu-space-2) auto;
+  }
+  :where(.mu-sheet[data-swiping]) {
+    transition: none;
+  }
+  :where(.mu-sheet:is([data-starting-style], [data-ending-style])) {
+    translate: var(--mu-sheet-from);
+  }
+  :where(.mu-sheet[data-ending-style]) {
+    transition: translate calc(var(--mu-sheet-out) * var(--drawer-swipe-strength, 1)) var(--mu-ease-exit);
+  }
+  /* a phone: the window's width from its foot, as tall as what it holds up to 88% of the window (the port is the
+     window), its top corners the modal's */
+  :where(.mu-sheet[data-side="bottom"]) {
+    --mu-sheet-from: 0 100%;
+    --mu-sheet-at: 0 calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px));
+    inset: auto 0 0;
+    width: auto;
+    height: auto;
+    max-height: 88%;
+    border-radius: var(--mu-r-modal) var(--mu-r-modal) 0 0;
+  }
+  /* a long one (half): 88% tall, resting at 88% or half the window. At half it sits lower and is laid out in the part
+     in sight (its foot padded by what is below the window, as a drag goes too), so its foot and keys stay in view */
+  :where(.mu-sheet[data-half]) {
+    --mu-sheet-below: max(0px, var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px));
+    height: 88%;
+  }
+  /* the grabber: a 36 by 4 bar in a band of 20 */
+  :where(.mu-sheet-grab) {
+    flex: none;
+    width: calc(var(--mu-space-8) + var(--mu-space-1));
+    height: var(--mu-space-1);
+    margin: var(--mu-space-2) auto;
+    border-radius: var(--mu-space-0-5);
+    background: color-mix(in oklab, var(--mu-ink) 22%, transparent);
+  }
+  /* the header: 64, the title 16/22 at 500 on its middle line and the × at 20 from the end (12 to a 44 × on a phone, 52
+     tall). A line under the title makes it taller at the foot only: the title and the keys beside it stay on the first
+     line, as far from the top as with no line under it */
+  :where(.mu-sheet-head) {
+    --mu-sheet-line: calc(var(--mu-space-8) * 2);
+    --mu-sheet-key: var(--mu-size-sm);
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--mu-space-2);
+    padding: 0 var(--mu-sheet-close, calc(var(--mu-space-4) + var(--mu-space-1))) 0 var(--mu-space-6);
+  }
+  :where(.mu-sheet[data-side="bottom"] .mu-sheet-head) {
+    --mu-sheet-line: calc(var(--mu-space-8) + var(--mu-space-4) + var(--mu-space-1));
+    --mu-sheet-key: var(--mu-size-touch);
+    padding-inline-end: var(--mu-space-3);
+  }
+  :where(.mu-sheet-head > button) {
+    margin-block: calc((var(--mu-sheet-line) - var(--mu-sheet-key)) / 2);
+  }
+  /* data-bare on it (a phone's sheet of one short choice, its title unseen words): nothing drawn over what it holds, which stands 16 in, 8 under the grabber; the × shows as it takes focus */
+  :where(.mu-sheet[data-bare] .mu-sheet-head) {
+    position: absolute;
+    inset: 0 0 auto auto;
+    padding: 0;
+    pointer-events: none;
+  }
+  :where(.mu-sheet[data-bare] .mu-sheet-head > button:not(:focus-visible)) {
+    opacity: 0;
+  }
+  .mu-sheet[data-bare] .mu-sheet-body {
+    padding-inline: var(--mu-space-4);
+  }
+  /* a step back before the title, as far in as the × is from the end */
+  :where(.mu-sheet-head:has(> .mu-sheet-back)) {
+    padding-inline-start: calc(var(--mu-space-4) + var(--mu-space-1));
+  }
+  :where(.mu-sheet[data-side="bottom"] .mu-sheet-head:has(> .mu-sheet-back)) {
+    padding-inline-start: var(--mu-space-3);
+  }
+  :where(
+    .mu-sheet-back:is(:dir(rtl), [dir="rtl"], [dir="rtl"] :not(:where([dir="ltr"], [dir="rtl"] [dir="ltr"] *))) svg
+  ) {
+    scale: -1 1;
+  }
+  /* keys before the ×, 4 apart */
+  :where(.mu-sheet-actions) {
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: var(--mu-sheet-line);
+    gap: var(--mu-space-1);
+  }
+  /* the title and, directly under it, the description */
+  :where(.mu-sheet-words) {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: var(--mu-space-0-5);
+    padding-block: calc((var(--mu-sheet-line) - var(--mu-leading-lg)) / 2);
+  }
+  :where(.mu-sheet-words:has(> .mu-sheet-desc)) {
+    padding-block-end: var(--mu-space-3);
+  }
+  :where(.mu-sheet-title) {
+    min-width: 0;
+    margin: 0;
+    font-size: var(--mu-text-lg);
+    line-height: var(--mu-leading-lg);
+    font-weight: var(--mu-weight-medium);
+  }
+  /* a tile before the title: the title, its line and the keys stand on the tile's middle */
+  :where(.mu-sheet-head[data-mark], .mu-sheet[data-paper] .mu-sheet-head:has(.mu-sheet-desc)) {
+    --mu-sheet-line: calc(var(--mu-space-10) * 2 - var(--mu-space-0-5) * 1.5);
+    align-items: center;
+    min-block-size: var(--mu-sheet-line);
+    gap: var(--mu-space-3);
+  }
+  /* a phone's keys are 44: an even line, so they stand on whole pixels */
+  :where(
+    .mu-sheet[data-side="bottom"] .mu-sheet-head[data-mark],
+    .mu-sheet[data-paper][data-side="bottom"] .mu-sheet-head:has(.mu-sheet-desc)
+  ) {
+    --mu-sheet-line: calc(var(--mu-space-10) * 2 - var(--mu-space-1));
+  }
+  :where(
+    .mu-sheet-head[data-mark] :is(.mu-sheet-words, .mu-sheet-words:has(> .mu-sheet-desc)),
+    .mu-sheet[data-paper] .mu-sheet-words:has(> .mu-sheet-desc)
+  ) {
+    gap: 0;
+    padding-block: 0;
+  }
+  :where(.mu-sheet-head[data-mark] .mu-sheet-title) {
+    font-weight: var(--mu-weight-semibold);
+  }
+  :where(.mu-sheet-head[data-mark] .mu-sheet-desc, .mu-sheet[data-paper] .mu-sheet-desc) {
+    font-size: var(--mu-text-sm);
+    line-height: var(--mu-leading-sm);
+  }
+  :where(.mu-sheet-head[data-mark] > .mu-sheet-actions + button) {
+    margin-inline-start: calc(-1 * var(--mu-space-1-5));
+  }
+  /* on a page of paper: its keys lie flat, one paint and one line, as its page's do; the keys of its head are level with
+     the title beside a tile, and end 24 in */
+  :where(.mu-sheet[data-paper]) {
+    --mu-sheet-close: var(--mu-space-6);
+  }
+  :where(.mu-sheet[data-paper], .mu-sheet[data-paper] [data-mu-system]) {
+    --mu-key-drop: transparent;
+    --mu-key-lit: transparent;
+    --mu-key-paint: var(--mu-card);
+    --mu-key-rim: var(--mu-wash-edge);
+    --mu-icon-stroke: 1.26;
+    --mu-field-edge: color-mix(in srgb, var(--mu-ink) calc(20.5% + 5% * var(--mu-night)), transparent);
+  }
+  :where(.mu-sheet[data-paper] .mu-sheet-title) {
+    font-weight: var(--mu-sheet-weight, var(--mu-weight-medium));
+  }
+  :where(
+    .mu-sheet[data-paper]:not([data-side="bottom"])
+      .mu-sheet-head
+      > :first-child:not(.mu-sheet-words)
+      ~ :is(button, .mu-sheet-actions)
+  ) {
+    align-self: flex-start;
+    min-height: 0;
+    margin-block: var(--mu-sheet-keys-at, calc(var(--mu-space-4) - 1px)) 0;
+  }
+  /* the body: 24 in, 16 between groups (20 on a phone), scrolling inside the sheet */
+  :where(.mu-sheet-body) {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    align-content: start;
+    gap: var(--mu-space-4);
+    padding: 0 var(--mu-space-6) var(--mu-space-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* what it holds takes the room there is (data-fill on it), so its last line can stand at the foot */
+  :where(.mu-sheet-body:has(> [data-fill], > .mu-sheet-step > [data-fill])) {
+    align-content: stretch;
+  }
+  :where(.mu-sheet[data-side="bottom"] .mu-sheet-body) {
+    gap: calc(var(--mu-space-4) + var(--mu-space-1));
+    padding-top: var(--mu-space-2);
+  }
+  /* a bottom sheet with no footer: its body's foot clears the home indicator */
+  :where(.mu-sheet[data-side="bottom"] .mu-sheet-body:last-child) {
+    padding-block-end: max(var(--mu-space-6), var(--mu-space-2) + env(safe-area-inset-bottom, 0px));
+  }
+  /* a long bottom sheet at its half rest: the part below the window is its foot's lift, so the foot rides up by it
+     (on the sheet's own clock, still while a finger drags) and the body scrolls that much further; reduced motion
+     zeroes the clock, so the foot moves with the sheet in one step */
+  :where(.mu-sheet[data-half] .mu-sheet-foot) {
+    position: relative;
+    background: var(--mu-float);
+    translate: 0 calc(-1 * var(--mu-sheet-below));
+    transition: translate var(--mu-sheet-in) var(--mu-ease-travel);
+  }
+  :where(.mu-sheet[data-half][data-swiping] .mu-sheet-foot) {
+    transition: none;
+  }
+  :where(.mu-sheet[data-half] .mu-sheet-body) {
+    padding-block-end: calc(var(--mu-space-6) + var(--mu-sheet-below));
+  }
+  :where(.mu-sheet[data-half] .mu-sheet-body:last-child) {
+    padding-block-end: calc(
+      max(var(--mu-space-6), var(--mu-space-2) + env(safe-area-inset-bottom, 0px)) +
+      var(--mu-sheet-below)
+    );
+  }
+  /* a step: its body, sliding in from the end (from the start going back) */
+  :where(.mu-sheet-step) {
+    display: grid;
+    align-content: start;
+    gap: inherit;
+    --mu-step-from: calc(var(--mu-space-4) * var(--mu-sheet-dir, 1));
+    animation: mu-sheet-step var(--mu-sheet-step-in, var(--mu-float-in)) var(--mu-ease-out);
+  }
+  :where(.mu-sheet-step:has(> [data-fill])) {
+    align-content: stretch;
+  }
+  :where(.mu-sheet-step:is(:dir(rtl), [dir="rtl"], [dir="rtl"] :not(:where([dir="ltr"], [dir="rtl"] [dir="ltr"] *)))) {
+    --mu-sheet-dir: -1;
+  }
+  :where(.mu-sheet-step[data-back]) {
+    --mu-step-from: calc(var(--mu-space-4) * -1 * var(--mu-sheet-dir, 1));
+  }
+  :where(.mu-sheet-desc) {
+    margin: 0;
+    color: var(--mu-ink-2);
+  }
+  /* the footer on a hairline: its keys at the end; on a phone one row at the thumb, clear of the home indicator: the
+     quiet keys as wide as their words, the solid one last with the rest of the line. Words too long for one line put
+     the solid key over the others; anything that is no key has the line to itself */
+  :where(.mu-sheet-foot) {
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--mu-space-2);
+    padding: var(--mu-space-4) var(--mu-space-6);
+    box-shadow: inset 0 1px 0 var(--border, var(--mu-wash-edge));
+  }
+  /* a page's head, body and foot share a margin of 40, so what it holds lines up with its title and its keys. Below
+     the plain rules, as every rule here weighs nothing and the later one stands */
+  :where(.mu-sheet[data-size="680"]:not([data-side="bottom"]) > :is(.mu-sheet-head, .mu-sheet-body, .mu-sheet-foot)) {
+    padding-inline: var(--mu-space-10);
+  }
+  :where(.mu-sheet[data-size="680"]:not([data-side="bottom"]) > .mu-sheet-head) {
+    /* the × keeps its glyph on the margin */
+    padding-inline-end: var(--mu-space-8);
+  }
+  :where(.mu-sheet[data-size="680"]:not([data-side="bottom"]) > .mu-sheet-body) {
+    padding-block: var(--mu-space-4) var(--mu-space-10);
+  }
+  /* (a min-width, so it holds whichever part's width rule comes later) */
+  :where(.mu-sheet[data-side="bottom"] .mu-sheet-foot > :not(.mu-key)) {
+    min-width: 100%;
+  }
+  :where(.mu-sheet[data-side="bottom"] .mu-sheet-foot) > :where(.mu-key) {
+    flex: 1 0 auto;
+  }
+  :where(.mu-sheet[data-side="bottom"] .mu-sheet-foot) > :where(.mu-key[data-intent="solid"]) {
+    flex: 999999 1 auto; /* all of it: a share for the quiet key would put it off the pixels */
+    order: 1;
+  }
+  :where(.mu-sheet[data-side="bottom"] .mu-sheet-foot) {
+    flex-flow: row wrap-reverse;
+    padding: var(--mu-space-3) var(--mu-space-6)
+      max(var(--mu-space-4), var(--mu-space-2) + env(safe-area-inset-bottom, 0px));
+  }
+  /* reduced motion: it fades in its place, and so does a step */
+  @media (prefers-reduced-motion: reduce) {
+    :where(.mu-sheet) {
+      --mu-sheet-from: var(--mu-sheet-at);
+      transition: opacity var(--mu-fade) var(--mu-ease-out);
+    }
+    :where(.mu-sheet-step) {
+      --mu-step-from: 0px;
+    }
+    :where(.mu-sheet:is([data-starting-style], [data-ending-style])) {
+      opacity: 0;
+    }
+  }
+  /* the same where an app asks for less motion (data-mu-motion="reduce" on <html> or the screen root) */
+  :where([data-mu-motion="reduce"]:is(:root, .mu-screen, [data-mu-layer], .mu-toasts)) :where(.mu-sheet),
+  :where(.mu-sheet):where([data-mu-motion="reduce"]:is(:root, .mu-screen, [data-mu-layer], .mu-toasts)) {
+    --mu-sheet-from: var(--mu-sheet-at);
+    transition: opacity var(--mu-fade) var(--mu-ease-out);
+  }
+  :where([data-mu-motion="reduce"]:is(:root, .mu-screen, [data-mu-layer], .mu-toasts)) :where(.mu-sheet-step) {
+    --mu-step-from: 0px;
+  }
+  :where([data-mu-motion="reduce"]:is(:root, .mu-screen, [data-mu-layer], .mu-toasts))
+    :where(.mu-sheet:is([data-starting-style], [data-ending-style])) {
+    opacity: 0;
+  }
+  /* forced colours: its own 1px outline, transparent to the eye, takes the system's edge colour where the shadow
+     clears (its own, so no order of stylesheets can drop it) */
+}
+
+/* a step comes in 16 from its side as it fades in (in place under reduced motion) */
+@keyframes mu-sheet-step {
+  from {
+    opacity: 0;
+    translate: var(--mu-step-from) 0;
+  }
+}

@@ -1,0 +1,103 @@
+/* @mu-release 1.0.0 */
+/* ══ Plate ═══ a state's glyph on an ink plate. Zero specificity (:where). */
+
+@layer theme, base, components, utilities;
+
+@layer components {
+  :where(.mu-plate) {
+    --mu-plate-size: var(--mu-size-sm);
+    box-sizing: border-box;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--mu-plate-size);
+    height: var(--mu-plate-size);
+    border-radius: var(--mu-r-key);
+    background: var(--mu-plate);
+    box-shadow: inset 0 0 0 1px var(--mu-plate);
+    color: var(--mu-ink-2);
+    animation: mu-plate-in var(--mu-enter) var(--mu-ease-out) backwards;
+  }
+  :where(.mu-plate[data-size="24"]) {
+    --mu-plate-size: var(--mu-size-xs);
+  }
+  :where(.mu-plate[data-size="32"]) {
+    --mu-plate-size: var(--mu-size-md);
+  }
+  :where(.mu-plate[data-size="36"]) {
+    --mu-plate-size: var(--mu-size-lg);
+  }
+  :where(.mu-plate[data-tone="ok"]) {
+    color: var(--mu-mint);
+  }
+  :where(.mu-plate[data-tone="fail"]) {
+    color: var(--mu-cherry);
+  }
+  :where(.mu-plate[data-tone="ask"]) {
+    color: var(--mu-amber);
+  }
+  :where(.mu-plate[data-tone="work"]) {
+    color: var(--mu-lilac);
+  }
+  :where(.mu-plate[data-tone="info"]) {
+    color: var(--mu-sky);
+  }
+  :where(.mu-plate[data-tone="ink"]) {
+    color: var(--mu-ink-3);
+  }
+  /* a topic's tile: its hue soft on the card, the sign or the letter in the hue's strong shade (tokens: --mu-tile-*,
+     --mu-sign-*). A keycap's corner, no rim, and it stands still: a list of them never pops in */
+  :where(.mu-plate[data-hue]) {
+    border-radius: var(--mu-r-cap-sm);
+    background: var(--mu-plate-tile);
+    box-shadow: none;
+    color: var(--mu-plate-sign);
+    font-size: var(--mu-text-xs);
+    line-height: 1;
+    font-weight: var(--mu-weight-semibold);
+    animation: none;
+  }
+  :where(.mu-plate[data-hue]:is([data-size="32"], [data-size="36"])) {
+    border-radius: var(--mu-r-cap-md);
+    font-size: var(--mu-text-md);
+  }
+  :where(.mu-plate) :where(svg) {
+    flex: none;
+    width: var(--mu-icon-sm);
+    height: var(--mu-icon-sm);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--mu-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  :where(.mu-plate[data-hue]:is([data-size="32"], [data-size="36"])) :where(svg) {
+    width: var(--mu-icon-md);
+    height: var(--mu-icon-md);
+  }
+  /* forced colours clear the tile: an edge keeps its shape, the sign takes the words' colour */
+  @media (forced-colors: active) {
+    :where(.mu-plate[data-hue]) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.mu-plate) {
+      animation: none;
+    }
+  }
+  /* the same where an app asks for less motion (data-mu-motion="reduce" on <html> or the screen root) */
+  :where([data-mu-motion="reduce"]:is(:root, .mu-screen, [data-mu-layer], .mu-toasts)) :where(.mu-plate) {
+    animation: none;
+  }
+}
+
+/* a glyph swaps in place: from opacity 0, scale 0.7 and a 2px blur */
+@keyframes mu-plate-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+    filter: blur(2px);
+  }
+}

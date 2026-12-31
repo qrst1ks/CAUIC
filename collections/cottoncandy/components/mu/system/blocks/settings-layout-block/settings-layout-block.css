@@ -1,0 +1,437 @@
+/* @mu-release 1.0.0 */
+/* ══ Settings layout: the nav's and the page column's own layout ═════════════════════
+   The core's parts style themselves; this sheet places them in the core's --mu-* tokens. The nav fills the app
+   frame's list: its head 40 tall (--mu-size-xl), 12 down and 16 in, the title and the switch 12 apart (at 240 the switch 16 under it); the search 12
+   under it and 8 in; the groups 12 apart, 8 in, scrolling on their own. The page column is 760 at most
+   (--mu-shell-page), centred, 24 in at a desk (16 on a phone), its parts 24 apart; the title row is as tall as a 32
+   key and stands 8 over its line (24 less 16). The page's title is 24/28 (--mu-text-xl) at 600, the line 13/18 in
+   ink-3, 60 characters at most. On a phone frame (the app frame's own width under 600, read by its container) the
+   title row gives way to the phone's bar: a row with a key keeps the key at its end. A page split by tabs sets the core
+   page tabs in the column's 24 rhythm, the open section's groups 24 apart in its panel; the side list is as wide as its
+   longest name (200 to 320) at the head's edge, its rows pulled 8 out so their words stand on the title's edge, the section 32 beside it,
+   and the column grows by the list and its gap so the section keeps the page's 760; to a finger a page tab is 44
+   wide at least. Calm only. */
+
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* ── the nav ─────────────────────────────────────────── */
+  .mu-settings-layout-block-nav {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+    color: var(--mu-ink);
+  }
+  .mu-settings-layout-block-nav-head {
+    display: flex;
+    align-items: center;
+    gap: var(--mu-space-3);
+    min-block-size: var(--mu-size-xl);
+    padding: var(--mu-space-3) var(--mu-space-4) 0;
+  }
+  .mu-settings-layout-block-nav-title {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    font-size: var(--mu-text-heading-lg);
+    line-height: var(--mu-leading-heading-lg);
+    font-weight: var(--mu-weight-semibold);
+    letter-spacing: var(--mu-tracking-title);
+  }
+  /* the brand at the list's top (the product's lockup): 16 in, a 48 row; the title then stays for a reader alone */
+  .mu-settings-layout-block-nav-brand {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--mu-size-xl);
+    padding: var(--mu-space-3) var(--mu-space-4) 0;
+  }
+  /* alone on its line, the switch runs from the rows' start edge to their end */
+  .mu-settings-layout-block-nav-head[data-brand] {
+    min-block-size: 0;
+    padding-block-start: var(--mu-space-4);
+    padding-inline: var(--mu-space-2);
+  }
+  .mu-settings-layout-block-nav-head[data-brand] > [data-slot="segmented"] {
+    flex: 1;
+  }
+  /* no search between them: the list keeps its distance from the switch */
+  .mu-settings-layout-block-nav-head
+    + .mu-settings-layout-block-nav-scroll
+    > *
+    > *
+    > .mu-settings-layout-block-nav-body {
+    padding-block-start: var(--mu-space-4);
+  }
+  /* a menu of 240 has no room for the title beside the switch: under 280 inside, each takes its row, the switch as
+     wide as the rows, as under a brand (no container query: the folds are a closed list) */
+  .mu-settings-layout-block-nav-head:not([data-brand]):has(.mu-settings-layout-block-nav-title) {
+    --mu-settings-nav-short: calc((var(--mu-size-xl) * 7 - 100%) * 999);
+    flex-wrap: wrap;
+    row-gap: var(--mu-space-4);
+  }
+  .mu-settings-layout-block-nav-head:not([data-brand]) > .mu-settings-layout-block-nav-title {
+    flex-basis: max(0px, var(--mu-settings-nav-short));
+  }
+  .mu-settings-layout-block-nav-head:not([data-brand]) > .mu-settings-layout-block-nav-title + [data-slot="segmented"] {
+    flex-shrink: 0;
+    min-inline-size: clamp(0px, var(--mu-settings-nav-short), 100% + var(--mu-space-4));
+    margin-inline: calc(-1 * clamp(0px, var(--mu-settings-nav-short), var(--mu-space-2)));
+  }
+  .mu-settings-layout-block-nav-count {
+    color: var(--mu-ink-3);
+    font-size: var(--mu-text-sm);
+    line-height: var(--mu-leading-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .mu-settings-layout-block-nav-search {
+    padding: var(--mu-space-3) var(--mu-space-2) var(--mu-space-2);
+  }
+  /* its bar lies over the edge and takes no room, so a row ends where the switch and the search do */
+  .mu-settings-layout-block-nav-scroll {
+    flex: 1;
+    min-block-size: 0;
+  }
+  .mu-settings-layout-block-nav-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-3);
+    contain: inline-size;
+    padding: 0 var(--mu-space-2) var(--mu-space-4);
+  }
+  .mu-settings-layout-block-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-0-5);
+    min-inline-size: 0;
+  }
+  .mu-settings-layout-block-nav-body > [data-slot="empty-view"] {
+    padding: var(--mu-space-4) var(--mu-space-2);
+  }
+  /* the phone's page: no title, the switch across the column, 8 in as the search is */
+  .mu-settings-layout-block-nav[data-in-page] {
+    block-size: auto;
+    padding-block-start: var(--mu-space-2);
+  }
+  .mu-settings-layout-block-nav[data-in-page] .mu-settings-layout-block-nav-head {
+    min-block-size: 0;
+    padding: 0 var(--mu-space-2);
+  }
+  .mu-settings-layout-block-nav[data-in-page] .mu-settings-layout-block-nav-head > * {
+    flex: 1;
+  }
+
+  /* ── the page column ─────────────────────────────────── */
+  .mu-settings-layout-block {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--mu-space-6);
+    color: var(--mu-ink);
+  }
+  .mu-settings-layout-block[data-nav] {
+    padding: 0;
+  }
+  /* no page open at a desk: the nav is in the list already, so the page stays empty (keep one open there) */
+  @container (width >= 600px) {
+    .mu-settings-layout-block[data-nav] {
+      display: none;
+    }
+  }
+  .mu-settings-layout-block-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--mu-shell-page);
+    min-inline-size: 0;
+    margin: 0 auto;
+  }
+  /* ── a page split into sections ──────────────────────── */
+  .mu-settings-layout-block-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+    min-inline-size: 0;
+  }
+  .mu-settings-layout-block-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+    min-inline-size: 0;
+  }
+  .mu-settings-layout-block-col[data-sides] {
+    --mu-settings-side: var(--mu-width-sm);
+    max-inline-size: calc(var(--mu-shell-page) + var(--mu-settings-side) + var(--mu-space-8));
+  }
+  /* the list as wide as its longest name, 200 at least and 320 at most: a row's name never wraps */
+  .mu-settings-layout-block-sides {
+    display: grid;
+    grid-template-columns: auto minmax(0, var(--mu-shell-page));
+    justify-content: start;
+    gap: var(--mu-space-8);
+    align-items: start;
+  }
+  /* the head's keys end where the section does: the head and the sections share the two columns (inline containment: a
+     long title never widens the list's) */
+  @container (width >= 600px) {
+    .mu-settings-layout-block-col[data-sides] {
+      display: grid;
+      grid-template-columns: auto minmax(0, var(--mu-shell-page));
+      justify-content: start;
+      column-gap: var(--mu-space-8);
+    }
+    .mu-settings-layout-block-col[data-sides] > * {
+      grid-column: 1 / -1;
+      contain: inline-size;
+    }
+    .mu-settings-layout-block-col[data-sides] > .mu-settings-layout-block-sides {
+      grid-template-columns: subgrid;
+      contain: none;
+    }
+  }
+  .mu-settings-layout-block-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-0-5);
+    inline-size: max-content;
+    min-inline-size: calc(var(--mu-space-10) * 5);
+    max-inline-size: var(--mu-settings-side);
+    margin-inline-start: calc(var(--mu-space-2) * -1);
+  }
+  /* whole pixels wide where calc-size is there, so the section beside it lands on the grid */
+  @supports (inline-size: calc-size(max-content, size)) {
+    .mu-settings-layout-block-side {
+      inline-size: calc-size(max-content, round(up, size, 1px));
+    }
+  }
+  /* the Back key is a phone's only, where the list gives way to the section */
+  .mu-settings-layout-block-back {
+    display: none;
+  }
+
+  .mu-settings-layout-block-bones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-4);
+  }
+  /* a bone's drawn width (360, 180) never runs past a phone's column */
+  .mu-settings-layout-block-bones > * {
+    max-inline-size: 100%;
+  }
+  .mu-settings-layout-block-head {
+    display: flex;
+    align-items: center;
+    gap: var(--mu-space-2);
+    min-block-size: var(--mu-size-md);
+    margin-block-end: calc(var(--mu-space-4) * -1);
+  }
+  /* its line 8 under it; with no line, the groups start at the column's own 24 */
+  .mu-settings-layout-block-head:not(:has(+ :is(.mu-settings-layout-block-lede, .mu-settings-layout-block-lede-row))) {
+    margin-block-end: 0;
+  }
+  .mu-settings-layout-block-title {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    font-size: var(--mu-text-xl);
+    line-height: var(--mu-leading-xl);
+    font-weight: var(--mu-weight-semibold);
+    letter-spacing: var(--mu-tracking-title);
+  }
+  .mu-settings-layout-block-end {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--mu-space-2);
+    margin-inline-start: auto;
+  }
+  /* the eyebrow over the title: where the page is, 13/18 ink-3, 8 over it */
+  .mu-settings-layout-block-eyebrow {
+    margin: 0 0 calc(var(--mu-space-4) * -1);
+    color: var(--mu-ink-3);
+    font-size: var(--mu-text-sm);
+    line-height: var(--mu-leading-sm);
+  }
+  /* only a phone's frame sets the two in one line, and only it says how many */
+  .mu-settings-layout-block-beside {
+    display: contents;
+  }
+  .mu-settings-layout-block-count {
+    display: none;
+    color: var(--mu-ink-3);
+    font-size: var(--mu-text-md);
+    line-height: var(--mu-leading-md);
+  }
+  .mu-settings-layout-block-lede-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--mu-space-4);
+  }
+  .mu-settings-layout-block-lede-row > .mu-settings-layout-block-lede {
+    flex: 1;
+  }
+  .mu-settings-layout-block-lede-end {
+    flex: none;
+    margin-inline-start: auto;
+    font-size: var(--mu-text-sm);
+    line-height: var(--mu-leading-sm);
+  }
+  .mu-settings-layout-block-lede {
+    max-inline-size: 60ch;
+    margin: 0;
+    color: var(--mu-ink-3);
+    font-size: var(--mu-text-sm);
+    line-height: var(--mu-leading-sm);
+  }
+
+  /* the large head: its line a step up, the title the one size every page's is */
+  .mu-settings-layout-block[data-head="large"] .mu-settings-layout-block-lede {
+    font-size: var(--mu-text-md);
+    line-height: var(--mu-leading-md);
+  }
+
+  /* the right panel: the column and the panel side by side, the panel 336 at the page's end and its full height, a
+     hairline at its start; the page's padding moves into each, so the hairline runs from top to foot */
+  .mu-settings-layout-block[data-aside] {
+    display: flex;
+    min-block-size: 100%;
+    padding: 0;
+  }
+  .mu-settings-layout-block[data-aside] > * {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .mu-settings-layout-block-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--mu-width-sm) + var(--mu-space-4));
+    box-sizing: border-box;
+    block-size: 100%;
+    container-type: inline-size;
+  }
+  .mu-settings-layout-block-split > .mu-settings-layout-block-col {
+    align-self: start;
+    padding: var(--mu-space-6);
+  }
+  .mu-settings-layout-block-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mu-space-6);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--mu-space-6);
+    border-inline-start: 1px solid var(--mu-wash-edge);
+  }
+  @container (width < 960px) {
+    .mu-settings-layout-block-split {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+    .mu-settings-layout-block-aside {
+      inline-size: 100%;
+      max-inline-size: var(--mu-shell-page);
+      margin-inline: auto;
+      padding-block-start: var(--mu-space-6);
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--mu-wash-edge);
+    }
+  }
+  @container (width < 600px) {
+    .mu-settings-layout-block-split > .mu-settings-layout-block-col,
+    .mu-settings-layout-block-aside {
+      padding-inline: var(--mu-space-4);
+    }
+  }
+
+  /* a phone's frame: the page 16 in; its title row is the phone's bar now, so only a key stays, at the row's end */
+  @container (width < 600px) {
+    .mu-settings-layout-block {
+      padding: var(--mu-space-4);
+    }
+    .mu-settings-layout-block-head:not([data-key]),
+    .mu-settings-layout-block-head > .mu-settings-layout-block-title {
+      display: none;
+    }
+    .mu-settings-layout-block-head[data-moves] {
+      display: none;
+    }
+    .mu-settings-layout-block-head[data-key] {
+      justify-content: flex-end;
+      margin-block-end: calc(var(--mu-space-2) * -1);
+    }
+    .mu-settings-layout-block-count {
+      display: block;
+      flex: 1;
+    }
+    .mu-settings-layout-block-beside {
+      display: flex;
+      align-items: center;
+      gap: var(--mu-space-3);
+    }
+    .mu-settings-layout-block-beside > .mu-settings-layout-block-head {
+      order: 1;
+      flex: none;
+      margin: 0;
+    }
+    .mu-settings-layout-block-beside > .mu-settings-layout-block-lede {
+      flex: 1;
+      min-inline-size: 0;
+    }
+    /* the side list is the page: a row pushes its section in the list's place, Back at its top returns */
+    .mu-settings-layout-block-sides {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mu-settings-layout-block-side {
+      inline-size: auto;
+      min-inline-size: 0;
+      max-inline-size: none;
+      margin-inline: calc(var(--mu-space-2) * -1);
+    }
+    /* the pane not shown is out of sight and out of the flow, yet laid out, so what lands in it lands at once */
+    .mu-settings-layout-block-sides:not([data-pushed]) > .mu-settings-layout-block-panel,
+    .mu-settings-layout-block-sides[data-pushed] > .mu-settings-layout-block-side {
+      position: absolute;
+      inset-inline: 0;
+      block-size: 0;
+      overflow: hidden;
+      visibility: hidden;
+    }
+    [data-pushed] > .mu-settings-layout-block-back {
+      display: inline-flex;
+      align-self: start;
+      /* its glyph on the column's edge, as the rows' words are */
+      margin-inline-start: calc(var(--mu-space-2) * -1);
+      margin-block-end: calc(var(--mu-space-2) * -1);
+      order: -2;
+    }
+    /* the way back, what the section is for, then the section's own key */
+    [data-pushed]
+      > :is(.mu-settings-layout-block-lede, .mu-settings-layout-block-lede-row, .mu-settings-layout-block-beside) {
+      order: -1;
+    }
+    /* page tabs come first, then what the open section is for: its line wraps to two on some sections, and the tabs
+       under a finger never move for it */
+    .mu-settings-layout-block-tabs {
+      display: contents;
+    }
+    .mu-settings-layout-block-col:has(> .mu-settings-layout-block-tabs)
+      > :is(.mu-settings-layout-block-lede, .mu-settings-layout-block-lede-row, .mu-settings-layout-block-beside) {
+      order: 1;
+    }
+    .mu-settings-layout-block-tabs > .mu-settings-layout-block-panel {
+      order: 2;
+    }
+    .mu-settings-layout-block-tabs ~ * {
+      order: 3;
+    }
+  }
+  /* to a finger a short section name's tab still takes a 44 target */
+  @media (pointer: coarse) {
+    .mu-settings-layout-block-tabs [role="tab"] {
+      min-inline-size: var(--mu-hit-min);
+    }
+  }
+}
