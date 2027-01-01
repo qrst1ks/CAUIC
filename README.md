@@ -53,6 +53,7 @@ Each collection mirrors its upstream layout so future updates are a simple diff 
 | [Watermelon UI](collections/watermelon/) | 849 | [WatermelonCorp/watermelon-platform](https://github.com/WatermelonCorp/watermelon-platform) | MIT |
 | [CottonCandy](collections/cottoncandy/) | 156 | [stochastichimp/cottoncandy](https://github.com/stochastichimp/cottoncandy) | MIT |
 | [jal-co/ui](collections/jal-co-ui/) | 36 | [jal-co/ui](https://github.com/jal-co/ui) | MIT |
+| [FreeUI](collections/freeui/) | 320 | [freeui-hq/freeui](https://github.com/freeui-hq/freeui) | MIT |
 
 ## License
 
